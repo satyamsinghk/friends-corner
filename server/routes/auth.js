@@ -41,11 +41,13 @@ router.post('/signup', async (req, res) => {
       { expiresIn: '5d' },
       (err, token) => {
         if (err) throw err;
+        const userObj = user.toObject();
+        delete userObj.password;
         res.cookie('token', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'strict'
-        }).json({ token, user: { id: user.id, name: user.name, email: user.email } });
+        }).json({ token, user: userObj });
       }
     );
   } catch (err) {
@@ -85,11 +87,13 @@ router.post('/login', async (req, res) => {
       { expiresIn: '5d' },
       (err, token) => {
         if (err) throw err;
+        const userObj = user.toObject();
+        delete userObj.password;
         res.cookie('token', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'strict'
-        }).json({ token, user: { id: user.id, name: user.name, email: user.email } });
+        }).json({ token, user: userObj });
       }
     );
   } catch (err) {

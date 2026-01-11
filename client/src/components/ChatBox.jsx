@@ -56,6 +56,8 @@ const ChatBox = ({ currentUser, friend, socket }) => {
     }
   };
 
+  if (!currentUser) return null;
+
   return (
     <div className="chat-box">
       <div className="chat-header">

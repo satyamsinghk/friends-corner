@@ -31,6 +31,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 button {
@@ -97,10 +98,25 @@ input, textarea {
   font-size: 1rem;
   transition: border-color 0.2s;
   background-color: var(--surface-color);
+  color: var(--text-primary);
 }
 
 input:focus, textarea:focus {
   outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.1);
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 15px;
+  }
+  
+  .container {
+    padding: 0 1.2rem;
+  }
+  
+  .btn {
+    padding: 0.8rem 1.2rem;
+  }
 }
